@@ -86,7 +86,10 @@ class UserActivityService(UserActivityServiceInterface):
 
         try:
             while True:
-                await websocket.receive_text()
+                try:
+                    await websocket.receive_json()
+                except ValueError:
+                    continue
         except WebSocketDisconnect:
             pass
         finally:
